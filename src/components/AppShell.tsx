@@ -106,7 +106,10 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Kolom konten utama */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Header ringkas untuk mobile & tablet */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border-subtle bg-card/95 px-4 py-2.5 backdrop-blur-sm lg:hidden">
+        <header
+          className="sticky top-0 z-30 flex items-center justify-between border-b border-border-subtle bg-card/95 px-4 pb-2.5 backdrop-blur-sm lg:hidden"
+          style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top))' }}
+        >
           <div className="flex items-center gap-2.5">
             <BrandLogo size={32} />
             <span className="text-base font-bold tracking-tight text-ink-primary">N1tyHalal</span>
