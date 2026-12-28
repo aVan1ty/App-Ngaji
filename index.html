@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta
+      name="description"
+      content="N1tyHalal: aplikasi belajar mengaji dari nol secara bertahap dengan audio offline, latihan baca gaya Iqro, quiz cepat, dan latihan coret huruf."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./pwa-192.png" />
+    <title>N1tyHalal - Belajar Mengaji dari Nol</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('n1tyhalal_progress_v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && parsed.settings.theme === 'dark') {
+              document.documentElement.classList.add('dark');
+              var meta = document.querySelector('meta[name="theme-color"]');
+              if (meta) meta.setAttribute('content', '#121614');
+            }
+          }
+        } catch (e) {
+          // Abaikan jika storage belum tersedia.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

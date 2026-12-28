@@ -1,5 +1,13 @@
-﻿.env
+﻿node_modules/
+dist/
+.venv/
 *.bak
 *.orig.bak
-node_modules/
-__pycache__/
+.env
+.env.*
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.DS_Store
+Thumbs.db

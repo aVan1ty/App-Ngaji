@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: #faf7f2;
+    --bg-card: #ffffff;
+    --bg-subtle: #f2ece1;
+    --border-subtle: #d6cfc2;
+    --border-control: #8c8375;
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --brand-primary: #0f766e;
+    --brand-primary-hover: #115e59;
+    --brand-soft: #ccfbf1;
+    --brand-ink: #115e59;
+    --brand-on: #ffffff;
+    --accent-amber: #b45309;
+    --accent-amber-soft: #fef3c7;
+    --accent-amber-ink: #92400e;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-surface: #121614;
+    --bg-card: #1a201d;
+    --bg-subtle: #232b27;
+    --border-subtle: #3a4640;
+    --border-control: #6e7f76;
+    --text-primary: #f3f1ec;
+    --text-secondary: #a8a29e;
+    --brand-primary: #2dd4bf;
+    --brand-primary-hover: #5eead4;
+    --brand-soft: #13332f;
+    --brand-ink: #5eead4;
+    --brand-on: #042f2e;
+    --accent-amber: #fbbf24;
+    --accent-amber-soft: #332711;
+    --accent-amber-ink: #fcd34d;
+    --danger: #f87171;
+    --danger-soft: #3b1818;
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* R-39: Affordance kursor seragam untuk seluruh elemen interaktif aktif */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'],
+  [role='button'],
+  [role='tab'],
+  [role='switch'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* R-32: Indikator fokus kontras tinggi di mode terang maupun gelap */
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Tipografi Arab agar harakat tidak saling bertumpuk */
+.font-arabic-reading {
+  font-family: 'Scheherazade New', 'Traditional Arabic', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.15;
+  font-feature-settings: 'liga' 1, 'mark' 1, 'mkmk' 1;
+}
+
+/* Motif identitas: bingkai double-hairline halus ala halaman mushaf */
+.mushaf-frame {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  border-radius: 14px;
+}
+
+.mushaf-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.elevated-study {
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+}
+
+.dark .elevated-study {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
